@@ -1,0 +1,218 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #f3eee4;
+  --bg2: #e7ddca;
+  --paper: #fbf8f1;
+  --ink: #232821;
+  --soft: #5b6350;
+  --accent: #2e4033;
+  --gold: #be9b54;
+  --eyebrow: var(--leaf);
+  --line: #dcd1ba;
+  --leaf: #3e5443;
+  --cream: color-mix(in srgb, var(--accent) 6%, transparent);
+
+  --white: #ffffff;
+  --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Montserrat', system-ui, sans-serif;
+
+  --shadow-editorial: 6px 8px 0 color-mix(in srgb, var(--gold) 55%, transparent),
+    0 24px 48px -28px rgba(30, 44, 32, 0.45);
+  --radius-frame: 10px;
+  --transition: 0.3s ease;
+
+  --nav-height: 48px;
+  --page-gutter: clamp(1.25rem, 5vw, 3.75rem);
+  --content-max: 1180px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --screen-h: 100svh;
+  --screen-h: 100dvh;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  padding-left: var(--safe-left);
+  padding-right: var(--safe-right);
+  overscroll-behavior-y: none;
+}
+
+body.nav-open {
+  overflow: hidden;
+  touch-action: none;
+}
+
+#app {
+  min-height: var(--screen-h);
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+#app > main,
+#app > .footer {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+h1, h2, h3, p {
+  margin: 0;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+section {
+  scroll-margin-top: calc(var(--nav-height) + var(--safe-top));
+}
+
+input,
+select,
+textarea {
+  font-size: 16px;
+}
+
+::selection {
+  background: var(--gold);
+  color: #1c211a;
+}
+
+.section-screen {
+  padding:
+    clamp(4.5rem, 11vw, 9.5rem)
+    var(--page-gutter);
+}
+
+.section-screen--hero {
+  padding: 0;
+  min-height: var(--screen-h);
+}
+
+.section-screen--tint {
+  background: var(--cream);
+}
+
+.section-screen__inner {
+  width: 100%;
+  max-width: var(--content-max);
+  margin: 0 auto;
+}
+
+.editorial-frame {
+  border: 3px solid var(--ink);
+  border-radius: var(--radius-frame);
+  overflow: hidden;
+  box-shadow: var(--shadow-editorial);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.editorial-frame:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    8px 10px 0 color-mix(in srgb, var(--gold) 60%, transparent),
+    0 32px 56px -28px rgba(30, 44, 32, 0.5);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(48px);
+  transition: opacity 0.75s cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 0.75s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes leafFall {
+  to { transform: translateY(124vh); }
+}
+
+@keyframes leafSway {
+  from { transform: translateX(-16px); }
+  to { transform: translateX(16px); }
+}
+
+@keyframes leafSpin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(11px); }
+}
+
+@keyframes heroPar {
+  to { transform: scale(1.14) translateY(56px); }
+}
+
+@keyframes heroPhotoDrift {
+  0% {
+    transform: scale(1.04) translate3d(0, 0, 0);
+    object-position: center 48%;
+  }
+  100% {
+    transform: scale(1.06) translate3d(-0.4%, -0.25%, 0);
+    object-position: 51% 48.5%;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 480px) {
+  body {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  *, *::before, *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
