@@ -2,7 +2,7 @@
 import { ref } from 'vue'
 import PageBackdrop from './components/PageBackdrop.vue'
 import ScrollProgress from './components/ScrollProgress.vue'
-import FallingLeaves from './components/FallingLeaves.vue'
+import FloatingPetals from './components/FloatingPetals.vue'
 import AppNav from './components/AppNav.vue'
 import HeroSection from './components/HeroSection.vue'
 import AboutSection from './components/AboutSection.vue'
@@ -24,7 +24,7 @@ const rsvpOpen = ref(false)
 <template>
   <PageBackdrop />
   <ScrollProgress />
-  <FallingLeaves />
+  <FloatingPetals />
   <AppNav />
 
   <main>
@@ -53,8 +53,10 @@ const rsvpOpen = ref(false)
 <style scoped>
 .footer {
   text-align: center;
-  background: var(--accent);
-  color: #f6f1e6;
+  background:
+    radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--gold) 20%, transparent), transparent 60%),
+    var(--accent);
+  color: var(--on-dark);
   position: relative;
   padding:
     clamp(4.5rem, 11vw, 8.75rem)

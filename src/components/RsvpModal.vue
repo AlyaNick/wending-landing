@@ -174,7 +174,7 @@ function incGuests() {
   position: fixed;
   inset: 0;
   z-index: 200;
-  background: rgba(18, 26, 18, 0.58);
+  background: rgba(74, 38, 52, 0.58);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
   display: flex;
@@ -190,12 +190,10 @@ function incGuests() {
   width: min(820px, 100%);
   max-height: calc(100dvh - 24px);
   background: var(--paper);
-  border: 3px solid var(--ink);
-  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--accent) 18%, var(--line));
+  border-radius: var(--radius-frame);
   padding: clamp(22px, 3.5vw, 36px);
-  box-shadow:
-    10px 12px 0 color-mix(in srgb, var(--gold) 45%, transparent),
-    0 40px 100px -30px rgba(20, 30, 20, 0.6);
+  box-shadow: 0 40px 100px -30px rgba(74, 38, 52, 0.55);
   overflow: visible;
 }
 
@@ -412,7 +410,7 @@ function incGuests() {
   font-weight: 600;
   font-size: 14px;
   letter-spacing: 0.04em;
-  color: #f6f1e6;
+  color: var(--on-dark);
   background: var(--accent);
   border: none;
   border-radius: 100px;

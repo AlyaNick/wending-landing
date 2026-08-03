@@ -153,7 +153,7 @@ function onPointerUp(event) {
 
               <span class="stories__tag">{{ story.tag }}</span>
 
-              <h3 class="stories__title">{{ story.title }}</h3>
+              <h3 class="stories__card-title">{{ story.title }}</h3>
 
               <p class="stories__text">{{ story.text }}</p>
 
@@ -296,7 +296,7 @@ function onPointerUp(event) {
 
   background: var(--accent);
 
-  color: #f6f1e6;
+  color: var(--on-dark);
 
 }
 
@@ -380,7 +380,7 @@ function onPointerUp(event) {
 
   line-height: 1;
 
-  text-shadow: 2px 2px 0 rgba(20, 30, 20, 0.5);
+  text-shadow: 2px 2px 0 rgba(74, 38, 52, 0.5);
 
   z-index: 1;
 
@@ -429,57 +429,46 @@ function onPointerUp(event) {
 
 
 .stories__content {
-
   display: flex;
-
   flex-direction: column;
-
   justify-content: center;
-
-  gap: 18px;
-
+  gap: clamp(0.85rem, 2vw, 1.15rem);
+  padding-block: clamp(0.5rem, 2vw, 1rem);
 }
 
 
 
 .stories__tag {
-
-  font-size: 10px;
-
-  letter-spacing: 0.26em;
-
+  align-self: flex-start;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
-
-  color: var(--gold);
-
+  color: var(--accent);
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--gold) 55%, transparent);
 }
 
 
 
-.stories__title {
-
+.stories__card-title {
   font-family: var(--font-serif);
-
-  font-size: clamp(24px, 3.4vw, 38px);
-
+  font-size: clamp(1.75rem, 3.4vw, 2.6rem);
   font-weight: 600;
-
-  line-height: 1.06;
-
+  line-height: 1.12;
+  letter-spacing: -0.01em;
   color: var(--ink);
-
+  text-wrap: balance;
 }
 
 
 
 .stories__text {
-
-  font-size: clamp(15px, 2vw, 17px);
-
-  line-height: 1.8;
-
-  color: var(--soft);
-
+  max-width: 48ch;
+  font-size: clamp(1.125rem, 1.6vw, 1.3rem);
+  line-height: 1.75;
+  color: color-mix(in srgb, var(--ink) 84%, var(--soft));
+  text-wrap: pretty;
 }
 
 

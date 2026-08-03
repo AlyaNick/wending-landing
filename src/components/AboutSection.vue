@@ -110,8 +110,8 @@ const failed = ref(false)
 }
 
 .about__eyebrow {
-  font-size: 12px;
-  letter-spacing: 0.34em;
+  font-size: 13px;
+  letter-spacing: 0.32em;
   text-transform: uppercase;
   font-weight: 600;
   color: var(--eyebrow);
@@ -122,7 +122,7 @@ const failed = ref(false)
   margin: 0;
   font-family: var(--font-serif);
   font-weight: 500;
-  font-size: clamp(1.65rem, 3.8vw, 2.65rem);
+  font-size: clamp(1.9rem, 4.3vw, 3rem);
   line-height: 1.08;
   letter-spacing: -0.015em;
   color: var(--ink);
@@ -138,24 +138,24 @@ const failed = ref(false)
 .about__text {
   display: flex;
   flex-direction: column;
-  gap: clamp(0.5rem, 1vw, 0.7rem);
-  max-width: 50ch;
+  gap: clamp(0.75rem, 1.4vw, 1rem);
+  max-width: 52ch;
 }
 
 .about__text p {
   margin: 0;
-  font-size: clamp(15px, 1.75vw, 18px);
-  line-height: 1.78;
-  color: var(--soft);
+  font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+  line-height: 1.8;
+  color: color-mix(in srgb, var(--ink) 80%, var(--soft));
 }
 
 .about__sign {
   margin-top: 0.1rem !important;
-  padding-top: clamp(0.5rem, 1vw, 0.7rem);
+  padding-top: clamp(0.6rem, 1.2vw, 0.85rem);
   border-top: 1px solid color-mix(in srgb, var(--gold) 35%, transparent);
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: clamp(1.1rem, 2.2vw, 1.45rem) !important;
+  font-size: clamp(1.3rem, 2.5vw, 1.75rem) !important;
   line-height: 1.3 !important;
   color: var(--accent) !important;
   text-align: left;
@@ -196,7 +196,7 @@ const failed = ref(false)
   .about__title {
     max-width: none;
     white-space: nowrap;
-    font-size: clamp(1.5rem, 2.6vw, 2.35rem);
+    font-size: clamp(1.75rem, 3vw, 2.75rem);
   }
 }
 
@@ -206,7 +206,7 @@ const failed = ref(false)
   }
 
   .about__title {
-    font-size: clamp(1.65rem, 2.4vw, 2.5rem);
+    font-size: clamp(1.9rem, 2.8vw, 2.9rem);
   }
 }
 

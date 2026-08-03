@@ -34,7 +34,7 @@ function onError(i) {
           <img
             v-if="!failed[i]"
             :src="item.src"
-            alt="Максим и Александра"
+            :alt="item.alt || 'Максим и Александра'"
             loading="lazy"
             @error="onError(i)"
           />

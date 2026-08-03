@@ -47,7 +47,7 @@ const imageFailed = ref(false)
   grid-template-columns: 1fr;
   grid-template-rows: auto 1fr;
   min-height: clamp(520px, 78svh, 720px);
-  color: #f6f1e6;
+  color: var(--on-dark);
   overflow: hidden;
 }
 
@@ -83,8 +83,8 @@ const imageFailed = ref(false)
   inset: 0;
   z-index: 2;
   pointer-events: none;
-  background-color: rgba(14, 22, 16, 0.32);
-  box-shadow: inset 0 0 120px rgba(8, 14, 10, 0.45);
+  background-color: rgba(74, 38, 52, 0.32);
+  box-shadow: inset 0 0 120px rgba(60, 28, 42, 0.45);
 }
 
 .scene__placeholder {
@@ -99,7 +99,7 @@ const imageFailed = ref(false)
     var(--accent) 55%,
     color-mix(in srgb, var(--leaf) 80%, black)
   );
-  color: rgba(246, 241, 230, 0.35);
+  color: rgba(253, 238, 240, 0.35);
 }
 
 .scene__panel {
@@ -159,18 +159,18 @@ const imageFailed = ref(false)
     grid-column: 1;
     grid-row: 1;
     min-height: 100%;
-    box-shadow: 12px 0 40px -8px rgba(12, 18, 14, 0.25);
+    box-shadow: 12px 0 40px -8px rgba(120, 60, 78, 0.25);
   }
 
   .scene__photo-shade {
-    background-color: rgba(14, 22, 16, 0.28);
+    background-color: rgba(74, 38, 52, 0.28);
     background-image: linear-gradient(
       90deg,
-      rgba(14, 22, 16, 0.32) 0%,
-      rgba(14, 22, 16, 0.32) 65%,
-      rgba(8, 14, 10, 0.42) 100%
+      rgba(74, 38, 52, 0.32) 0%,
+      rgba(74, 38, 52, 0.32) 65%,
+      rgba(60, 28, 42, 0.42) 100%
     );
-    box-shadow: inset 0 0 100px rgba(8, 14, 10, 0.4);
+    box-shadow: inset 0 0 100px rgba(60, 28, 42, 0.4);
   }
 
   .scene__panel {

@@ -136,7 +136,7 @@ const failed = ref(false)
   align-items: center;
   justify-content: center;
   background: linear-gradient(150deg, var(--leaf), var(--accent));
-  color: rgba(246, 241, 230, 0.35);
+  color: rgba(253, 238, 240, 0.35);
 }
 
 .rules__panel {
@@ -170,7 +170,7 @@ const failed = ref(false)
   border: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
   border-radius: var(--radius-frame);
   box-shadow:
-    0 14px 32px -26px rgba(30, 44, 32, 0.35),
+    0 14px 32px -26px rgba(120, 60, 78, 0.35),
     inset 0 1px 0 rgba(255, 255, 255, 0.65);
   transition: transform 0.32s ease, box-shadow 0.32s ease, border-color 0.32s ease;
 }
@@ -201,7 +201,7 @@ const failed = ref(false)
   transform: rotate(0deg) translateY(-3px);
   border-color: color-mix(in srgb, var(--gold) 45%, var(--line));
   box-shadow:
-    0 22px 40px -24px rgba(30, 44, 32, 0.42),
+    0 22px 40px -24px rgba(120, 60, 78, 0.42),
     inset 0 1px 0 rgba(255, 255, 255, 0.75);
 }
 

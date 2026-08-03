@@ -5,25 +5,27 @@
 }
 
 :root {
-  --bg: #f3eee4;
-  --bg2: #e7ddca;
-  --paper: #fbf8f1;
-  --ink: #232821;
-  --soft: #5b6350;
-  --accent: #2e4033;
-  --gold: #be9b54;
-  --eyebrow: var(--leaf);
-  --line: #dcd1ba;
-  --leaf: #3e5443;
+  --bg: #fbe7ec;
+  --bg2: #f6d8df;
+  --paper: #fdf5f3;
+  --ink: #43303a;
+  --soft: #7f5f6b;
+  --accent: #9c4a63;
+  --gold: #cba15a;
+  --rose: #d97a92;
+  --eyebrow: #a86d7e;
+  --line: #f0d3d9;
+  --leaf: #c76d86;
+  --on-dark: #fdeef0;
   --cream: color-mix(in srgb, var(--accent) 6%, transparent);
 
   --white: #ffffff;
   --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
   --font-sans: 'Montserrat', system-ui, sans-serif;
 
-  --shadow-editorial: 6px 8px 0 color-mix(in srgb, var(--gold) 55%, transparent),
-    0 24px 48px -28px rgba(30, 44, 32, 0.45);
-  --radius-frame: 10px;
+  --shadow-soft: 0 16px 40px -26px rgba(120, 60, 78, 0.45);
+  --shadow-editorial: var(--shadow-soft);
+  --radius-frame: 18px;
   --transition: 0.3s ease;
 
   --nav-height: 48px;
@@ -108,8 +110,8 @@ textarea {
 }
 
 ::selection {
-  background: var(--gold);
-  color: #1c211a;
+  background: var(--rose);
+  color: var(--on-dark);
 }
 
 .section-screen {
@@ -134,18 +136,16 @@ textarea {
 }
 
 .editorial-frame {
-  border: 3px solid var(--ink);
+  border: 1px solid color-mix(in srgb, var(--accent) 20%, var(--line));
   border-radius: var(--radius-frame);
   overflow: hidden;
-  box-shadow: var(--shadow-editorial);
+  box-shadow: var(--shadow-soft);
   transition: transform 0.4s ease, box-shadow 0.4s ease;
 }
 
 .editorial-frame:hover {
   transform: translateY(-4px);
-  box-shadow:
-    8px 10px 0 color-mix(in srgb, var(--gold) 60%, transparent),
-    0 32px 56px -28px rgba(30, 44, 32, 0.5);
+  box-shadow: 0 28px 54px -28px rgba(120, 60, 78, 0.5);
 }
 
 .reveal {
@@ -158,19 +158,6 @@ textarea {
 .reveal.is-visible {
   opacity: 1;
   transform: translateY(0);
-}
-
-@keyframes leafFall {
-  to { transform: translateY(124vh); }
-}
-
-@keyframes leafSway {
-  from { transform: translateX(-16px); }
-  to { transform: translateX(16px); }
-}
-
-@keyframes leafSpin {
-  to { transform: rotate(360deg); }
 }
 
 @keyframes bob {

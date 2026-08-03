@@ -57,7 +57,7 @@ const failed = ref(false)
 .rsvp.section-screen {
   padding-block: clamp(2.75rem, 6vw, 4.5rem);
   background: var(--accent);
-  color: #f6f1e6;
+  color: var(--on-dark);
   position: relative;
   overflow-x: clip;
 }
@@ -105,7 +105,7 @@ const failed = ref(false)
   letter-spacing: 0.34em;
   text-transform: uppercase;
   font-weight: 600;
-  color: color-mix(in srgb, var(--gold) 82%, #f6f1e6);
+  color: color-mix(in srgb, var(--gold) 82%, var(--on-dark));
   margin: 0 0 0.75rem;
 }
 
@@ -116,7 +116,7 @@ const failed = ref(false)
   font-size: clamp(1.65rem, 3.8vw, 2.65rem);
   line-height: 1.08;
   letter-spacing: -0.015em;
-  color: #f6f1e6;
+  color: var(--on-dark);
 }
 
 .rsvp__title-accent {
@@ -131,7 +131,7 @@ const failed = ref(false)
   max-width: 36ch;
   font-size: clamp(1rem, 1.6vw, 1.125rem);
   line-height: 1.72;
-  color: color-mix(in srgb, #f6f1e6 88%, transparent);
+  color: color-mix(in srgb, var(--on-dark) 88%, transparent);
   text-wrap: pretty;
 }
 
@@ -140,7 +140,7 @@ const failed = ref(false)
   font-weight: 600;
   font-size: 14px;
   letter-spacing: 0.04em;
-  color: #22271f;
+  color: var(--ink);
   background: var(--gold);
   border: none;
   padding: 1rem 2rem;
@@ -189,7 +189,7 @@ const failed = ref(false)
   align-items: center;
   justify-content: center;
   background: linear-gradient(150deg, var(--leaf), var(--accent));
-  color: rgba(246, 241, 230, 0.35);
+  color: rgba(253, 238, 240, 0.35);
 }
 
 @media (min-width: 768px) {

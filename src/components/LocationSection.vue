@@ -228,7 +228,7 @@ import { location, venues } from '../data/siteContent.js'
 
   transform: translateY(-4px);
 
-  box-shadow: 0 20px 40px -24px rgba(30, 44, 32, 0.35);
+  box-shadow: 0 20px 40px -24px rgba(120, 60, 78, 0.35);
 
   z-index: 2;
 

@@ -141,8 +141,8 @@ onUnmounted(() => {
 }
 
 .nav--hero:not(.nav--open) .nav__brand {
-  color: #f6f1e6;
-  text-shadow: 0 1px 12px rgba(20, 30, 20, 0.55);
+  color: var(--on-dark);
+  text-shadow: 0 1px 12px rgba(74, 38, 52, 0.55);
 }
 
 .nav--hero:not(.nav--open) .nav__brand-amp {
@@ -150,11 +150,11 @@ onUnmounted(() => {
 }
 
 .nav--hero:not(.nav--open) .nav__link {
-  color: rgba(246, 241, 230, 0.88);
+  color: rgba(253, 238, 240, 0.88);
 }
 
 .nav--hero:not(.nav--open) .nav__burger span {
-  background: #f6f1e6;
+  background: var(--on-dark);
 }
 
 .nav--scrolled .nav__brand,
@@ -211,11 +211,11 @@ onUnmounted(() => {
 
 .nav__link {
   font-family: var(--font-sans);
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 500;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  padding: 0.35rem 0.55rem;
+  padding: 0.35rem 0.7rem;
   height: var(--nav-height);
   color: var(--soft);
   transition: color var(--transition);

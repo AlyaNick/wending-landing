@@ -4,6 +4,10 @@ import { wedding, heroPhoto } from '../data/siteContent.js'
 import { ref } from 'vue'
 
 const imageFailed = ref(false)
+
+function scrollToRsvp() {
+  document.getElementById('rsvp')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+}
 </script>
 
 <template>
@@ -47,12 +51,12 @@ const imageFailed = ref(false)
 
         <CountdownTimer unified />
 
-        <div class="hero__scroll" aria-hidden="true">
-          <span>листайте</span>
-          <svg width="16" height="24" viewBox="0 0 16 24" fill="none" stroke="currentColor" stroke-width="1.3">
-            <path d="M8 2v18M2 14l6 6 6-6" />
+        <button type="button" class="hero__cta" @click="scrollToRsvp">
+          Подтвердить присутствие
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+            <path d="M5 12h13M12 6l6 6-6 6" />
           </svg>
-        </div>
+        </button>
       </div>
     </div>
   </section>
@@ -65,7 +69,7 @@ const imageFailed = ref(false)
   grid-template-columns: 1fr;
   grid-template-rows: auto 1fr;
   min-height: var(--screen-h);
-  color: #f6f1e6;
+  color: var(--on-dark);
   overflow: hidden;
 }
 
@@ -109,8 +113,8 @@ const imageFailed = ref(false)
   inset: 0;
   z-index: 2;
   pointer-events: none;
-  background-color: rgba(14, 22, 16, 0.32);
-  box-shadow: inset 0 0 120px rgba(8, 14, 10, 0.45);
+  background-color: rgba(74, 38, 52, 0.22);
+  box-shadow: inset 0 0 120px rgba(60, 28, 42, 0.34);
 }
 
 .hero__placeholder {
@@ -125,10 +129,12 @@ const imageFailed = ref(false)
     var(--accent) 55%,
     color-mix(in srgb, var(--leaf) 80%, black)
   );
-  color: rgba(246, 241, 230, 0.35);
+  color: rgba(253, 238, 240, 0.35);
 }
 
 .hero__panel {
+  position: relative;
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -144,7 +150,27 @@ const imageFailed = ref(false)
     var(--accent);
 }
 
+.hero__panel::before {
+  content: '';
+  position: absolute;
+  inset: -25%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(38% 34% at 26% 22%, color-mix(in srgb, var(--rose) 34%, transparent), transparent 68%),
+    radial-gradient(44% 40% at 78% 82%, color-mix(in srgb, var(--gold) 20%, transparent), transparent 70%);
+  animation: heroGlow 18s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+@keyframes heroGlow {
+  from { transform: translate3d(-2%, -2%, 0) scale(1); opacity: 0.75; }
+  to { transform: translate3d(2%, 2%, 0) scale(1.1); opacity: 1; }
+}
+
 .hero__content {
+  position: relative;
+  z-index: 1;
   width: 100%;
   max-width: min(100%, 92%);
   min-width: 0;
@@ -160,7 +186,7 @@ const imageFailed = ref(false)
   font-size: clamp(0.625rem, 2.2cqi + 0.35rem, 0.875rem);
   letter-spacing: clamp(0.16em, 0.14em + 0.12cqi, 0.3em);
   text-transform: uppercase;
-  color: var(--gold);
+  color: color-mix(in srgb, var(--on-dark) 92%, transparent);
   margin-bottom: clamp(16px, 3cqi, 28px);
   line-height: 1.6;
 }
@@ -229,35 +255,59 @@ const imageFailed = ref(false)
 
 .hero__tagline {
   max-width: min(100%, 34ch);
-  margin: clamp(18px, 3.5cqi, 32px) auto 0;
-  font-size: clamp(0.875rem, 2.6cqi + 0.35rem, 1.2rem);
-  line-height: 1.65;
-  font-weight: 300;
-  opacity: 0.9;
+  margin: clamp(20px, 4cqi, 34px) auto 0;
+  font-family: var(--font-serif);
+  font-style: normal;
+  font-size: clamp(1.15rem, 2.9cqi + 0.45rem, 1.6rem);
+  line-height: 1.55;
+  font-weight: 400;
+  color: color-mix(in srgb, var(--on-dark) 90%, transparent);
+}
+
+.hero__tagline::before {
+  content: '';
+  display: block;
+  width: 46px;
+  height: 1px;
+  margin: 0 auto clamp(14px, 2.5cqi, 20px);
+  background: color-mix(in srgb, var(--gold) 72%, transparent);
 }
 
 .hero :deep(.countdown) {
-  margin-top: clamp(1.25rem, 3.5cqi, 2.25rem);
+  margin-top: clamp(3rem, 8cqi, 4.75rem);
   width: 100%;
 }
 
 .hero :deep(.countdown__row--unified) {
-  max-width: min(100%, 88cqi);
+  max-width: min(100%, 92cqi);
   margin-inline: auto;
+  background: none;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  gap: 0;
+}
+
+.hero :deep(.countdown__row--unified .countdown__unit) {
+  padding: clamp(0.15rem, 1cqi, 0.5rem) clamp(0.15rem, 1.1cqi, 0.7rem);
+}
+
+.hero :deep(.countdown__row--unified .countdown__unit:not(:last-child)) {
+  border-right: 1px solid color-mix(in srgb, var(--on-dark) 22%, transparent);
 }
 
 .hero :deep(.countdown__number) {
-  color: var(--gold);
-  font-weight: 600;
-  font-size: clamp(1.35rem, 5.5cqi + 0.35rem, 2.85rem);
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+  color: color-mix(in srgb, var(--gold) 42%, var(--on-dark));
+  font-weight: 500;
+  font-size: clamp(1.9rem, 7.6cqi + 0.4rem, 3.55rem);
+  text-shadow: 0 2px 14px rgba(60, 28, 42, 0.35);
 }
 
 .hero :deep(.countdown__caption) {
-  color: rgba(246, 241, 230, 0.88);
-  font-size: clamp(0.45rem, 1.35cqi + 0.2rem, 0.68rem);
-  letter-spacing: clamp(0.1em, 0.08em + 0.04cqi, 0.18em);
-  margin-top: clamp(0.35rem, 1cqi, 0.55rem);
+  color: color-mix(in srgb, var(--on-dark) 80%, transparent);
+  font-size: clamp(0.56rem, 1.6cqi + 0.24rem, 0.8rem);
+  letter-spacing: clamp(0.14em, 0.1em + 0.05cqi, 0.22em);
+  margin-top: clamp(0.5rem, 1.4cqi, 0.78rem);
   font-weight: 500;
 }
 
@@ -265,21 +315,44 @@ const imageFailed = ref(false)
   color: var(--gold);
 }
 
-.hero__scroll {
-  display: flex;
-  flex-direction: column;
+.hero__cta {
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
-  margin-top: clamp(1.25rem, 3.5cqi, 2rem);
-  opacity: 0.72;
-  animation: bob 2.4s ease-in-out infinite;
-  pointer-events: none;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: clamp(4.5rem, 12cqi, 7.5rem);
+  padding: 1rem 2.1rem;
+  min-height: 54px;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: clamp(0.9rem, 1.3cqi + 0.5rem, 1.05rem);
+  letter-spacing: 0.02em;
+  color: var(--accent);
+  background: linear-gradient(135deg, #fdeef0 0%, #f6d3db 100%);
+  box-shadow:
+    0 18px 36px -16px rgba(60, 28, 42, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-.hero__scroll span {
-  font-size: 10px;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
+.hero__cta svg {
+  transition: transform 0.25s ease;
+}
+
+.hero__cta:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 24px 44px -16px rgba(60, 28, 42, 0.66),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+.hero__cta:hover svg {
+  transform: translateX(3px);
+}
+
+.hero__cta:active {
+  transform: translateY(0) scale(0.98);
 }
 
 @media (min-width: 960px) {
@@ -292,18 +365,18 @@ const imageFailed = ref(false)
     grid-column: 2;
     grid-row: 1;
     min-height: var(--screen-h);
-    box-shadow: -12px 0 40px -8px rgba(12, 18, 14, 0.25);
+    box-shadow: -12px 0 40px -8px rgba(120, 60, 78, 0.22);
   }
 
   .hero__photo-shade {
-    background-color: rgba(14, 22, 16, 0.28);
+    background-color: rgba(74, 38, 52, 0.2);
     background-image: linear-gradient(
       90deg,
-      rgba(8, 14, 10, 0.42) 0%,
-      rgba(14, 22, 16, 0.32) 35%,
-      rgba(14, 22, 16, 0.32) 100%
+      rgba(60, 28, 42, 0.34) 0%,
+      rgba(74, 38, 52, 0.22) 35%,
+      rgba(74, 38, 52, 0.2) 100%
     );
-    box-shadow: inset 0 0 100px rgba(8, 14, 10, 0.4);
+    box-shadow: inset 0 0 100px rgba(60, 28, 42, 0.3);
   }
 
   .hero__panel {
@@ -327,10 +400,6 @@ const imageFailed = ref(false)
   .hero__tagline {
     margin-inline: auto;
   }
-
-  .hero__scroll {
-    margin-top: clamp(2rem, 5.5cqi, 3.5rem);
-  }
 }
 
 @media (min-width: 1400px) {
@@ -339,28 +408,34 @@ const imageFailed = ref(false)
   }
 }
 
+@media (max-width: 520px) {
+  .hero__names {
+    font-size: clamp(1.85rem, 11.5vw, 2.9rem);
+  }
+}
+
 @media (max-width: 480px) {
   .hero :deep(.countdown__row--unified) {
     max-width: 100%;
-    padding: 0.6rem 0.25rem;
+    padding: 0;
+  }
+
+  .hero :deep(.countdown__row--unified .countdown__unit) {
+    padding-inline: clamp(0.1rem, 1.2vw, 0.4rem);
   }
 
   .hero :deep(.countdown__number) {
-    font-size: clamp(1.05rem, 5.8vw, 1.55rem);
+    font-size: clamp(1.7rem, 8.6vw, 2.5rem);
   }
 
   .hero :deep(.countdown__caption) {
-    font-size: clamp(0.38rem, 2.1vw, 0.5rem);
-    letter-spacing: 0.06em;
-    margin-top: 0.25rem;
+    font-size: clamp(0.46rem, 2.5vw, 0.62rem);
+    letter-spacing: 0.04em;
+    margin-top: 0.35rem;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero__scroll {
-    animation: none;
-  }
-
   .hero__img {
     transform: none;
   }
