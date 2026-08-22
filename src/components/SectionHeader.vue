@@ -88,7 +88,7 @@ defineProps({
 
   color: var(--eyebrow);
 
-  margin: 0 0 22px;
+  margin: 0 0 0.75rem;
 
 }
 
@@ -96,15 +96,17 @@ defineProps({
 
 .section-header__title {
 
+  margin: 0;
+
   font-family: var(--font-serif);
 
   font-weight: 500;
 
-  font-size: clamp(2rem, 6vw, 4.4rem);
+  font-size: clamp(1.65rem, 3.8vw, 2.65rem);
 
-  line-height: 1.04;
+  line-height: 1.08;
 
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
 
   color: var(--ink);
 
@@ -114,9 +116,13 @@ defineProps({
 
 .section-header__accent {
 
+  display: block;
+
   font-style: italic;
 
   color: var(--accent);
+
+  margin-top: 0.06em;
 
 }
 

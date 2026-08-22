@@ -120,6 +120,104 @@ import { location, venues } from '../data/siteContent.js'
 
 <style scoped>
 
+.location {
+
+  position: relative;
+
+  overflow: hidden;
+
+  padding-top: clamp(2.5rem, 6vw, 5rem);
+
+  padding-bottom: clamp(2.5rem, 6vw, 5rem);
+
+  color: var(--on-dark);
+
+  background:
+
+    radial-gradient(90% 40% at 15% 0%, color-mix(in srgb, var(--gold) 24%, transparent), transparent 58%),
+
+    linear-gradient(165deg, var(--leaf) 0%, color-mix(in srgb, var(--accent) 80%, var(--rose)) 55%, var(--accent) 100%);
+
+}
+
+
+
+.location::before {
+
+  content: '';
+
+  position: absolute;
+
+  inset: -15%;
+
+  z-index: 0;
+
+  pointer-events: none;
+
+  background:
+
+    radial-gradient(46% 26% at 26% 14%, color-mix(in srgb, var(--rose) 46%, transparent), transparent 68%),
+
+    radial-gradient(52% 30% at 78% 62%, color-mix(in srgb, var(--gold) 22%, transparent), transparent 70%),
+
+    radial-gradient(48% 26% at 18% 88%, color-mix(in srgb, var(--rose) 34%, transparent), transparent 70%);
+
+  animation: locationGlow 18s ease-in-out infinite alternate;
+
+  will-change: transform, opacity;
+
+}
+
+
+
+@keyframes locationGlow {
+
+  from { transform: translate3d(-1.5%, -1.5%, 0) scale(1); opacity: 0.8; }
+
+  to { transform: translate3d(1.5%, 1.5%, 0) scale(1.06); opacity: 1; }
+
+}
+
+
+
+@media (prefers-reduced-motion: reduce) {
+
+  .location::before {
+
+    animation: none;
+
+  }
+
+}
+
+
+
+.location__inner {
+
+  position: relative;
+
+  z-index: 1;
+
+}
+
+
+
+.location__info :deep(.section-header__eyebrow) {
+
+  color: color-mix(in srgb, var(--gold) 82%, var(--on-dark));
+
+}
+
+
+
+.location__info :deep(.section-header__title) {
+
+  color: var(--on-dark);
+
+}
+
+
+
 .location__grid {
 
   display: grid;
@@ -174,11 +272,9 @@ import { location, venues } from '../data/siteContent.js'
 
   gap: 2px;
 
-  background: var(--line);
+  background: color-mix(in srgb, var(--on-dark) 26%, transparent);
 
-  border: 1px solid var(--line);
-
-  flex: 1;
+  border: 1px solid color-mix(in srgb, var(--on-dark) 26%, transparent);
 
 }
 

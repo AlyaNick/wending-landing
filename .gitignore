@@ -22,3 +22,14 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# локальные секреты
+.env
+.env.local
+
+# Список гостей: живёт только локально, в сайт уходит public/guests.json
+src/data/families.json
+
+# Список гостей и секреты для PHP-хостинга
+php/families.php
+php/config.php

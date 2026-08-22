@@ -16,7 +16,10 @@ export function useScrollReveal(selector = '.reveal') {
           }
         })
       },
-      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' },
+      // threshold строго 0: блок показывается, как только в кадр попал любой
+      // его край. С долей вроде 0.12 высокие блоки (галерея в одну колонку
+      // на телефоне выше экрана) не набирали нужный процент и не появлялись.
+      { threshold: 0, rootMargin: '0px 0px -40px 0px' },
     )
 
     elements.forEach((el) => observer.observe(el))

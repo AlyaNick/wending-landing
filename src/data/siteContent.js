@@ -65,13 +65,16 @@ venues.forEach((venue) => {
 })
 
 // Все иллюстрации лежат в /public/photos/ и названы по смыслу:
-// hero-* и <секция>-* — картинки секций, story-NN-* — хроники, gallery-NN-* — галерея.
-// Каждый файл используется ровно один раз.
-const ph = (name) => `/photos/${name}`
+// <секция>-* — картинки секций, story-NN-* — хроники, gallery-NN-* — галерея.
+// Каждый файл используется один раз — кроме story-05-tsarina.png:
+// эта картинка намеренно стоит и в hero, и в хронике 05.
+// BASE_URL, а не просто «/»: на GitHub Pages сайт лежит в подпапке
+// (/wending-landing/), и абсолютные пути от корня туда не попадают.
+const ph = (name) => `${import.meta.env.BASE_URL}photos/${name}`
 
 export const heroPhoto = {
-  src: ph('hero-couple.png'),
-  alt: 'Максим и Александра в свадебном образе',
+  src: ph('story-05-tsarina.png'),
+  alt: 'Максим и Александра в образе гусара и царицы',
 }
 
 export const aboutPhoto = {
@@ -115,13 +118,108 @@ export const rsvpSection = {
   eyebrow: '04 — подтверждение',
   title: 'Придёте?',
   titleAccent: 'Очень на это надеемся.',
-  text: 'Заполните карточку своего семейства — так мы поймём, сколько вас, чем угостить и где посадить, чтобы вечер удался.',
-  cta: 'Заполнить приглашение',
+  paragraphs: [
+    'Мы очень ждём вас 5 сентября и хотим, чтобы день получился уютным для всех: чтобы на столе была еда, которая вам нравится, рядом сидели близкие люди, а вечер прошёл спокойно и без суеты.',
+    'Для этого и нужна карточка — одна на всё семейство. Мы уже вписали в неё всех ваших, вам остаётся отметить, кто придёт, выбрать напитки и сказать про дорогу до банкета. Открывайте по персональной ссылке из приглашения.',
+  ],
+  cta: 'Подтвердить присутствие',
+  note: 'Если планы поменяются, просто напишите нам — до сентября всё успеем поправить.',
+  // Напоминание на экране «Готово» — дублирует просьбу из блока правил.
+  reminder: 'И ещё раз, пожалуйста: не дарите нам цветы. Если хочется порадовать — лучше шоколадку с добрыми пожеланиями.',
+}
+
+// Куда уходят заполненные карточки.
+//
+// Основной канал — личный телеграм-бот. Токен и chat_id берутся из .env
+// (см. .env.example) и подставляются при сборке. Файл .env в git не попадает.
+// ВАЖНО: токен всё равно оказывается внутри собранного JS — тот, кто откроет
+// исходники страницы, сможет писать от имени бота. Для свадебного сайта это
+// обычно приемлемо, но если захотите закрыть — нужен прокси (Cloudflare Worker),
+// тогда токен останется на сервере, а сюда впишется адрес прокси в rsvpEndpoint.
+export const rsvpTelegram = {
+  botToken: import.meta.env.VITE_TG_BOT_TOKEN ?? '',
+  chatId: import.meta.env.VITE_TG_CHAT_ID ?? '',
+}
+
+// Основной канал, когда поднят воркер: его адрес вида
+// https://wedding-rsvp.<ваш>.workers.dev/rsvp. Токен тогда живёт на сервере,
+// а не в странице. Если задан — карточка уходит сюда, а телеграм не трогаем.
+const endpoint = (import.meta.env.VITE_RSVP_ENDPOINT ?? '').trim()
+
+// Частая ошибка: сюда вписывают ссылку на самого бота. Это не приёмник —
+// POST на страницу t.me ничего не сделает, поэтому такое значение игнорируем.
+export const rsvpEndpoint = /t\.me\//.test(endpoint) ? '' : endpoint
+
+// Напиток выбирается для каждого гостя отдельно, поэтому вариант один.
+export const rsvpSoftDrink = 'Только безалкогольное'
+
+export const rsvpDrinkOptions = [
+  'Вино красное',
+  'Вино белое',
+  'Шампанское',
+  'Водка',
+  rsvpSoftDrink,
+]
+
+// Семье можно закрыть спиртное: "noAlcohol": true в families.json.
+// Пункты остаются видны, но выбрать их нельзя — с пояснением, почему.
+export const isAlcohol = (option) => Boolean(option) && option !== rsvpSoftDrink
+export const noAlcoholNote = 'ты ещё маленький'
+
+// Персональные ссылки. У каждой семьи свой ключ, который живёт в адресе:
+// https://<сайт>/?k=kh7q2f — по нему карточка узнаёт, кто пришёл,
+// и показывает состав семьи. Ключи произвольные: латиница и цифры,
+// главное — чтобы не повторялись и не угадывались.
+// Открытая без ключа (или с чужим/устаревшим) страница показывает
+// сообщение «подтверждение неактивно» вместо формы.
+//
+// Семьи редактируются в src/data/families.json — он остаётся только на вашем
+// диске. В опубликованный сайт уходит public/guests.json, где вместо имён
+// шифртекст: `npm run seal` пересобирает его, `npm run links` печатает ссылки.
+export const rsvpKeyParam = 'k'
+
+// Сам разбор ключа живёт в ./guests.js — там расшифровка карточки.
+export { loadFamily } from './guests.js'
+
+// Как гость добирается от ЗАГСа до банкета — выбирается один вариант.
+export const rsvpTransferOptions = [
+  'Поедем на своей машине',
+  'Нужен трансфер от ЗАГСа до банкета',
+  'Пока не знаем',
+]
+
+// Семье можно оставить только часть вариантов: "transferOptions": ["…"]
+// в families.json. Нет поля — показываем весь список.
+export function familyTransferOptions(family) {
+  const own = family?.transferOptions
+  return Array.isArray(own) && own.length ? own : rsvpTransferOptions
 }
 
 export const rsvpPhoto = {
   src: ph('rsvp-seaside.png'),
   alt: 'Максим и Александра на море',
+}
+
+// Большая картинка в карточке гостя — общая для всех, у кого нет своей.
+// Пока это фото из секции RSVP; замените на rsvp-family.png, когда он появится.
+export const rsvpCardPhoto = {
+  src: ph('rsvp-seaside.png'),
+  alt: 'Максим и Александра на море',
+}
+
+// У семьи может быть своя картинка: "photo": "имя-файла.png" в families.json,
+// файл кладётся в /public/photos/. Если поля нет — показываем общую,
+// а "photo": false убирает картинку из карточки совсем.
+export function hasPhoto(family) {
+  return family?.photo !== false
+}
+
+export function familyPhoto(family) {
+  if (!family?.photo) return rsvpCardPhoto
+  return {
+    src: ph(family.photo),
+    alt: family.photoAlt ?? family.title,
+  }
 }
 
 export const rules = [
@@ -203,28 +301,18 @@ export const stories = [
   },
 ]
 
-// Здесь собраны все картинки, которые не заняты в секциях и хрониках выше.
-const COMIC = '798 / 1024'
-const PORTRAIT = '3 / 4'
-
+// Галерея — те же десять кадров, что были в блоке до правок.
 export const gallery = [
-  { src: ph('gallery-01-evening-dance.jpg'), alt: 'Танцы на кухне под ноутбук — наши вечера', aspect: COMIC, rotate: 1.4 },
-  { src: ph('gallery-02-moon-walk.jpg'), alt: 'Ночная прогулка: «твои глаза как звёзды»', aspect: COMIC, rotate: -1.6 },
-  { src: ph('gallery-03-rooftop-pizza.jpg'), alt: 'Пицца на крыше под гирляндами', aspect: COMIC, rotate: 1.2 },
-  { src: ph('gallery-04-face-masks.jpg'), alt: 'Тканевые маски вдвоём на кровати', aspect: COMIC, rotate: -1.2 },
-  { src: ph('gallery-05-tasting.png'), alt: 'Дегустация с ложечки на кухне', aspect: COMIC, rotate: 1.8 },
-  { src: ph('gallery-06-second-helping.jpg'), alt: 'Добавка супа на кухне', aspect: COMIC, rotate: -2 },
-  { src: ph('gallery-07-not-sleeping.jpg'), alt: '«Я не сплю!» — под пледом на диване', aspect: COMIC, rotate: 1.6 },
-  { src: ph('gallery-08-biceps.jpg'), alt: 'Он показывает бицепс, она держит кастрюлю', aspect: COMIC, rotate: -1.4 },
-  { src: ph('gallery-09-night-idea.jpg'), alt: 'Ночная идея для конкурса в 3:15', aspect: COMIC, rotate: 1 },
-  { src: ph('gallery-10-under-bed.jpg'), alt: 'Спрятался под кроватью — «я успокоилась»', aspect: COMIC, rotate: -1.8 },
-  { src: ph('gallery-11-coding-nights.png'), alt: 'Ночной код вдвоём и гора энергетиков', aspect: PORTRAIT, rotate: 1.5 },
-  { src: ph('gallery-12-cinema-scarf.png'), alt: 'Александра в шарфе в пустом кинозале', aspect: PORTRAIT, rotate: -1.1 },
-  { src: ph('gallery-13-pulp-fiction.png'), alt: 'Постер «Криминальное чтиво: просто пара»', aspect: PORTRAIT, rotate: 1.7 },
-  { src: ph('gallery-14-devil-smile.png'), alt: 'Александра с рожками — та самая улыбка', aspect: PORTRAIT, rotate: -1.5 },
-  { src: ph('gallery-15-know-your-place.png'), alt: '«Знай своё место» — фирменный взгляд', aspect: PORTRAIT, rotate: 1.2 },
-  { src: ph('gallery-16-cat-newlyweds.png'), alt: 'Кошка с рыбкой — тоже в ленте молодожёнов', aspect: PORTRAIT, rotate: -1.8 },
-  { src: ph('gallery-17-space-walk.png'), alt: 'Скафандры у водопадов на далёкой планете', aspect: PORTRAIT, rotate: 1.3 },
-  { src: ph('gallery-18-fantasy-duel.png'), alt: 'Инженер и огненная магичка', aspect: PORTRAIT, rotate: -1.4 },
-  { src: ph('gallery-19-opera-square.png'), alt: 'Гусар ведёт лошадь с барышней у оперы', aspect: '4 / 3', rotate: 1.6 },
+  { src: ph('gallery-01-evening-dance.jpg'), alt: 'Танцы на кухне под ноутбук — наши вечера', aspect: '4 / 5', rotate: 1.4 },
+  { src: ph('gallery-02-moon-walk.jpg'), alt: 'Ночная прогулка: «твои глаза как звёзды»', aspect: '4 / 5', rotate: -1.6 },
+  { src: ph('gallery-03-rooftop-pizza.jpg'), alt: 'Пицца на крыше под гирляндами', aspect: '4 / 5', rotate: 1.2 },
+  { src: ph('gallery-04-face-masks.jpg'), alt: 'Тканевые маски вдвоём на кровати', aspect: '4 / 5', rotate: -1.2 },
+  { src: ph('gallery-05-tasting.png'), alt: 'Дегустация с ложечки на кухне', aspect: '4 / 5', rotate: 1.8 },
+  { src: ph('gallery-06-second-helping.jpg'), alt: 'Добавка супа на кухне', aspect: '4 / 5', rotate: -2 },
+  { src: ph('gallery-07-not-sleeping.jpg'), alt: '«Я не сплю!» — под пледом на диване', aspect: '4 / 5', rotate: 1.6 },
+  { src: ph('gallery-08-biceps.jpg'), alt: 'Он показывает бицепс, она держит кастрюлю', aspect: '4 / 5', rotate: -1.4 },
+  { src: ph('gallery-09-night-idea.jpg'), alt: 'Ночная идея для конкурса в 3:15', aspect: '4 / 5', rotate: 1 },
+  { src: ph('gallery-10-under-bed.jpg'), alt: 'Спрятался под кроватью — «я успокоилась»', aspect: '4 / 5', rotate: -1.8 },
+  { src: ph('gallery-21.png'), alt: '«Максик, пакетики мыть обязательно» — посуда и тортик', aspect: '912 / 1170', rotate: 1.3 },
+  { src: ph('gallery-22.png'), alt: 'Магний перед свадьбой: «ну, теперь мы готовы!»', aspect: '798 / 1024', rotate: -1.5 },
 ]

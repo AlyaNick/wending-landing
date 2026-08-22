@@ -6,7 +6,19 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "links": "node scripts/guest-links.mjs",
+    "bot": "node scripts/bot.mjs",
+    "dev:host": "vite --host",
+    "seal": "node scripts/seal-guests.mjs",
+    "prebuild": "node scripts/seal-guests.mjs",
+    "deploy": "node scripts/deploy.mjs",
+    "worker:deploy": "wrangler deploy",
+    "worker:dev": "wrangler dev",
+    "webhook": "node scripts/set-webhook.mjs",
+    "php:data": "node scripts/php-families.mjs",
+    "build:host": "node scripts/build-host.mjs",
+    "php:config": "node scripts/php-config.mjs"
   },
   "dependencies": {
     "vue": "^3.5.39"

@@ -21,11 +21,18 @@ const failed = ref(false)
             </h2>
           </header>
 
-          <p class="rsvp__text">{{ rsvpSection.text }}</p>
+          <div class="rsvp__text">
+            <p v-for="(paragraph, i) in rsvpSection.paragraphs" :key="i">
+              {{ paragraph }}
+            </p>
+          </div>
 
-          <button type="button" class="rsvp__btn" @click="$emit('open')">
-            {{ rsvpSection.cta }}
-          </button>
+          <div class="rsvp__action">
+            <button type="button" class="rsvp__btn" @click="$emit('open')">
+              {{ rsvpSection.cta }}
+            </button>
+            <p class="rsvp__note">{{ rsvpSection.note }}</p>
+          </div>
         </div>
 
         <figure class="rsvp__photo editorial-frame">
@@ -127,7 +134,9 @@ const failed = ref(false)
 }
 
 .rsvp__text {
-  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75em;
   max-width: 36ch;
   font-size: clamp(1rem, 1.6vw, 1.125rem);
   line-height: 1.72;
@@ -135,7 +144,34 @@ const failed = ref(false)
   text-wrap: pretty;
 }
 
+.rsvp__text p {
+  margin: 0;
+}
+
+.rsvp__text p + p {
+  font-size: 0.94em;
+  color: color-mix(in srgb, var(--on-dark) 74%, transparent);
+}
+
+.rsvp__action {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.9rem, 2vw, 1.5rem);
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.rsvp__note {
+  margin: 0;
+  max-width: 26ch;
+  font-size: 13px;
+  line-height: 1.55;
+  color: color-mix(in srgb, var(--on-dark) 60%, transparent);
+  text-wrap: pretty;
+}
+
 .rsvp__btn {
+  flex-shrink: 0;
   font-family: var(--font-sans);
   font-weight: 600;
   font-size: 14px;
@@ -233,8 +269,19 @@ const failed = ref(false)
     margin-inline: auto;
   }
 
+  .rsvp__action {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.9rem;
+  }
+
   .rsvp__btn {
     width: 100%;
+  }
+
+  .rsvp__note {
+    max-width: none;
+    text-align: center;
   }
 }
 

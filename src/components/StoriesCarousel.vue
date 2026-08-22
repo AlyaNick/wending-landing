@@ -205,6 +205,16 @@ function onPointerUp(event) {
 
 <style scoped>
 
+.stories {
+
+  padding-top: clamp(2.5rem, 6vw, 5rem);
+
+  padding-bottom: clamp(2.5rem, 6vw, 5rem);
+
+}
+
+
+
 .stories__inner {
 
   overflow: hidden;

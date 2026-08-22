@@ -75,7 +75,7 @@ function scrollToRsvp() {
 
 .hero__photo {
   position: relative;
-  min-height: clamp(280px, 48svh, 520px);
+  min-height: clamp(340px, 56svh, 560px);
   overflow: hidden;
 }
 

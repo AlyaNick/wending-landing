@@ -16,13 +16,10 @@ function onError(i) {
       <SectionHeader
         num="07"
         label="галерея"
-        title="Мгновения, которые мы уже"
-        accent="словили"
+        title="Так выглядят наши обычные"
+        accent="вечера."
         align="left"
       />
-      <p class="gallery__lead">
-        Наши маленькие истории — в картинках, которые мы нарисовали друг для друга.
-      </p>
 
       <div class="gallery__grid">
         <div
@@ -53,15 +50,8 @@ function onError(i) {
 </template>
 
 <style scoped>
-.gallery__lead {
-  margin: 1.25rem 0 clamp(2.75rem, 6vw, 4.5rem);
-  max-width: 52ch;
-  font-size: 15px;
-  line-height: 1.72;
-  color: var(--soft);
-}
-
 .gallery__grid {
+  margin-top: clamp(1.75rem, 4vw, 2.75rem);
   column-count: 3;
   column-gap: clamp(12px, 2vw, 20px);
   padding-inline: 2px 8px;
